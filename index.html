@@ -7,8 +7,7 @@
     <title>Quantum Flux 2027 | Tech Fest</title>
     <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
     <link rel="preconnect" href="https://fonts.googleapis.com">
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;700;800&family=Space+Grotesk:wght@400;500;700;800;900&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="style.css">
     <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
     <script src="script.js" defer></script>
@@ -38,9 +37,32 @@
             <h1 class="hero-title">QUANTUM FLUX 2027</h1>
             <p class="hero-subtitle">WHERE PHYSICS MEETS CODE</p>
             <button class="cta-btn" onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'})">REGISTER NOW</button>
-            <div id="threejs-container"></div>
+            <div class="window-frame threejs-window">
+                <div class="window-header">
+                    <div class="window-dots">
+                        <span class="dot dot-red"></span>
+                        <span class="dot dot-yellow"></span>
+                        <span class="dot dot-green"></span>
+                    </div>
+                    <div class="window-title">[CONSOLE_V1.07: ATOM_ORBIT_SIM]</div>
+                </div>
+                <div class="window-body">
+                    <div id="threejs-container"></div>
+                </div>
+                <div class="window-footer">
+                    <span>STATUS: ACTIVE_SIMULATION</span>
+                    <span>CORE: 3D_GLOW</span>
+                </div>
+            </div>
         </div>
     </section>
+
+    <!-- Scrolling Marquee Ticker -->
+    <div class="marquee-ticker">
+        <div class="marquee-track">
+            <span class="marquee-text">★ QUANTUM FLUX 2027 ★ HACKATHON ★ KEYNOTES ★ WORKSHOPS ★ ROBOTICS ★ REGISTER NOW ★ QUANTUM FLUX 2027 ★ HACKATHON ★ KEYNOTES ★ WORKSHOPS ★ ROBOTICS ★ REGISTER NOW ★ QUANTUM FLUX 2027 ★ HACKATHON ★ KEYNOTES ★ WORKSHOPS ★ ROBOTICS ★ REGISTER NOW ★</span>
+        </div>
+    </div>
 
     <!-- Countdown Section -->
     <section id="countdown-section">
@@ -115,45 +137,53 @@
     <section id="register">
         <h2 class="section-title">JOIN THE QUANTUM REALM</h2>
         <p class="section-subtitle">Secure your spot in the future</p>
-        <form id="registration-form" class="form-container">
-            <div class="form-group">
-                <label for="name">Full Name</label>
-                <input type="text" id="name" required minlength="3">
-                <span class="error-message" id="name-error"></span>
+        <div class="window-frame form-window">
+            <div class="window-header">
+                <div class="window-dots">
+                    <span class="dot dot-red"></span>
+                    <span class="dot dot-yellow"></span>
+                    <span class="dot dot-green"></span>
+                </div>
+                <div class="window-title">[CONSOLE_REGISTRATION.EXE]</div>
             </div>
-            <div class="form-group">
-                <label for="student-id">Student ID</label>
-                <input type="text" id="student-id" required pattern="[0-9]{6,12}">
-                <span class="error-message" id="student-id-error"></span>
+            <div class="window-body">
+                <form id="registration-form" class="form-container">
+                    <div class="form-group">
+                        <label for="name">Full Name</label>
+                        <input type="text" id="name" required minlength="3" placeholder="e.g. Alan Turing">
+                        <span class="error-message" id="name-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="student-id">Student ID</label>
+                        <input type="text" id="student-id" required pattern="[A-Za-z]{2}[0-9]{2}[A-Za-z]{1}[0-9]{4}" placeholder="e.g. CS21B1000">
+                        <span class="error-message" id="student-id-error"></span>
+                    </div>
+                    <div class="form-group">
+                        <label for="email">Email Address</label>
+                        <input type="email" id="email" required pattern="[A-Za-z0-9._%+-]+@iiitdm\.ac\.in" placeholder="e.g. user@iiitdm.ac.in">
+                        <span class="error-message" id="email-error"></span>
+                    </div>
+
+                    <div class="form-group">
+                        <label for="event-select">Select Event</label>
+                        <select id="event-select" required>
+                            <option value="">Choose an event</option>
+                            <option value="quantum-workshop">Quantum Computing Workshop</option>
+                            <option value="hackathon">Hackathon</option>
+                            <option value="robotics">Robotics Arena</option>
+                            <option value="keynote">Tech Keynote</option>
+                            <option value="all">All Events</option>
+                        </select>
+                        <span class="error-message" id="event-error"></span>
+                    </div>
+                    <button type="submit" class="submit-btn">INITIATE REGISTRATION</button>
+                </form>
+                <div id="success-message" class="success-message" style="display: none;">
+                    <div class="success-icon">&#10003;</div>
+                    <p class="success-title">REGISTRATION CONFIRMED</p>
+                    <p class="success-sub">SYSTEM ACCESS GRANTED // WELCOME TO QUANTUM FLUX 2027</p>
+                </div>
             </div>
-            <div class="form-group">
-                <label for="email">Email Address</label>
-                <input type="email" id="email" required>
-                <span class="error-message" id="email-error"></span>
-            </div>
-            <div class="form-group">
-                <label for="college">College Name</label>
-                <input type="text" id="college" required>
-                <span class="error-message" id="college-error"></span>
-            </div>
-            <div class="form-group">
-                <label for="event-select">Select Event</label>
-                <select id="event-select" required>
-                    <option value="">Choose an event</option>
-                    <option value="quantum-workshop">Quantum Computing Workshop</option>
-                    <option value="hackathon">Hackathon</option>
-                    <option value="robotics">Robotics Arena</option>
-                    <option value="keynote">Tech Keynote</option>
-                    <option value="all">All Events</option>
-                </select>
-                <span class="error-message" id="event-error"></span>
-            </div>
-            <button type="submit" class="submit-btn">INITIATE REGISTRATION</button>
-        </form>
-        <div id="success-message" class="success-message" style="display: none;">
-            <div class="success-icon">&#10003;</div>
-            <p>Registration Successful!</p>
-            <p class="success-sub">Welcome to Quantum Flux 2027</p>
         </div>
     </section>
 

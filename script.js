@@ -100,81 +100,67 @@ function initThreeJS() {
     const scene = new THREE.Scene();
     scene.background = null;
     const camera = new THREE.PerspectiveCamera(75, container.clientWidth / container.clientHeight, 0.1, 1000);
-    camera.position.z = 5;
+    camera.position.z = 4.5;
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.setPixelRatio(window.devicePixelRatio);
     container.appendChild(renderer.domElement);
 
-    const pointLight = new THREE.PointLight(0x00b4d8, 1, 100);
-    pointLight.position.set(0, 0, 10);
-    scene.add(pointLight);
-
-    const ambientLight = new THREE.AmbientLight(0x404040, 0.5);
-    scene.add(ambientLight);
-
-    const nucleusGeometry = new THREE.SphereGeometry(0.5, 32, 32);
-    const nucleusMaterial = new THREE.MeshStandardMaterial({
-        color: 0x00b4d8,
-        emissive: 0x00b4d8,
-        emissiveIntensity: 0.5
-    });
-    const nucleus = new THREE.Mesh(nucleusGeometry, nucleusMaterial);
-    scene.add(nucleus);
-
-    const glowGeometry = new THREE.SphereGeometry(0.55, 32, 32);
-    const glowMaterial = new THREE.MeshBasicMaterial({
-        color: 0x00b4d8,
+    // 1. Dual-wireframe Torus Knot (Cyan & Pink) for Moiré Effect
+    const knotGeometry = new THREE.TorusKnotGeometry(1.1, 0.35, 120, 16);
+    
+    const materialCyan = new THREE.MeshBasicMaterial({
+        color: 0x00f0ff,
+        wireframe: true,
         transparent: true,
-        opacity: 0.2
+        opacity: 0.85
     });
-    const glow = new THREE.Mesh(glowGeometry, glowMaterial);
-    scene.add(glow);
+    const knotCyan = new THREE.Mesh(knotGeometry, materialCyan);
+    scene.add(knotCyan);
 
-    const electronColors = [0xff006e, 0x8338ec, 0x00b4d8];
-    const electrons = [];
-    const electronGlowMeshes = [];
-    const orbitRadii = [2.5, 2.5, 2.5];
-    const orbitSpeeds = [0.003, 0.004, 0.005];
-    const orbitPlanes = [0, Math.PI / 3, 2 * Math.PI / 3];
-
-    electronColors.forEach((color, index) => {
-        const electronGeometry = new THREE.SphereGeometry(0.2, 32, 32);
-        const electronMaterial = new THREE.MeshStandardMaterial({
-            color: color,
-            emissive: color,
-            emissiveIntensity: 0.5
-        });
-        const electron = new THREE.Mesh(electronGeometry, electronMaterial);
-        scene.add(electron);
-        electrons.push(electron);
-
-        const electronGlowGeometry = new THREE.SphereGeometry(0.25, 32, 32);
-        const electronGlowMaterial = new THREE.MeshBasicMaterial({
-            color: color,
-            transparent: true,
-            opacity: 0.3
-        });
-        const electronGlow = new THREE.Mesh(electronGlowGeometry, electronGlowMaterial);
-        scene.add(electronGlow);
-        electronGlowMeshes.push(electronGlow);
-
-        const orbitGeometry = new THREE.BufferGeometry();
-        const orbitPoints = [];
-        for (let i = 0; i <= 64; i++) {
-            const angle = (i / 64) * Math.PI * 2;
-            orbitPoints.push(Math.cos(angle) * orbitRadii[index], 0, Math.sin(angle) * orbitRadii[index]);
-        }
-        orbitGeometry.setAttribute('position', new THREE.Float32BufferAttribute(orbitPoints, 3));
-        const orbitMaterial = new THREE.LineBasicMaterial({
-            color: 0x00b4d8,
-            transparent: true,
-            opacity: 0.3
-        });
-        const orbitLine = new THREE.Line(orbitGeometry, orbitMaterial);
-        scene.add(orbitLine);
+    const materialPink = new THREE.MeshBasicMaterial({
+        color: 0xff007f,
+        wireframe: true,
+        transparent: true,
+        opacity: 0.5
     });
+    const knotPink = new THREE.Mesh(knotGeometry, materialPink);
+    knotPink.scale.set(0.96, 0.96, 0.96);
+    scene.add(knotPink);
+
+    // 2. Cyber Yellow Orbiting Particle Cloud
+    const particleCount = 150;
+    const particlesGeometry = new THREE.BufferGeometry();
+    const positions = new Float32Array(particleCount * 3);
+    const particleData = [];
+
+    for (let i = 0; i < particleCount; i++) {
+        const theta = Math.random() * Math.PI * 2;
+        const phi = Math.acos(2 * Math.random() - 1);
+        const r = 1.8 + Math.random() * 1.5;
+
+        positions[i * 3] = r * Math.sin(phi) * Math.cos(theta);
+        positions[i * 3 + 1] = r * Math.sin(phi) * Math.sin(theta);
+        positions[i * 3 + 2] = r * Math.cos(phi);
+
+        particleData.push({
+            angleSpeed: 0.002 + Math.random() * 0.003,
+            yPulseSpeed: 1 + Math.random() * 2,
+            yPulseAmp: 0.05 + Math.random() * 0.05,
+            phase: Math.random() * Math.PI
+        });
+    }
+
+    particlesGeometry.setAttribute('position', new THREE.BufferAttribute(positions, 3));
+    const particlesMaterial = new THREE.PointsMaterial({
+        color: 0xffe600,
+        size: 0.06,
+        transparent: true,
+        opacity: 0.9
+    });
+    const particleSystem = new THREE.Points(particlesGeometry, particlesMaterial);
+    scene.add(particleSystem);
 
     let mouseX = 0;
     let mouseY = 0;
@@ -187,21 +173,29 @@ function initThreeJS() {
     let time = 0;
     function animate() {
         time += 0.01;
-        nucleus.rotation.x += 0.01;
-        nucleus.rotation.y += 0.01;
-        glow.rotation.copy(nucleus.rotation);
 
-        electrons.forEach((electron, index) => {
-            const angle = time * orbitSpeeds[index] * 1000;
-            const x = Math.cos(angle) * orbitRadii[index];
-            const y = Math.sin(angle + orbitPlanes[index]) * 0.5;
-            const z = Math.sin(angle) * orbitRadii[index];
-            electron.position.set(x, y, z);
-            electronGlowMeshes[index].position.copy(electron.position);
-        });
+        // Rotate knots in opposite directions
+        knotCyan.rotation.x += 0.006;
+        knotCyan.rotation.y += 0.009;
 
-        camera.position.x += (mouseX * 2 - camera.position.x) * 0.05;
-        camera.position.y += (mouseY * 2 - camera.position.y) * 0.05;
+        knotPink.rotation.x -= 0.004;
+        knotPink.rotation.y -= 0.007;
+
+        // Animate particles in orbital path and wave pulse
+        const positionsArr = particlesGeometry.attributes.position.array;
+        for (let i = 0; i < particleCount; i++) {
+            const data = particleData[i];
+            const x = positionsArr[i * 3];
+            const z = positionsArr[i * 3 + 2];
+            positionsArr[i * 3] = x * Math.cos(data.angleSpeed) - z * Math.sin(data.angleSpeed);
+            positionsArr[i * 3 + 2] = x * Math.sin(data.angleSpeed) + z * Math.cos(data.angleSpeed);
+            positionsArr[i * 3 + 1] += Math.sin(time * data.yPulseSpeed + data.phase) * 0.002;
+        }
+        particlesGeometry.attributes.position.needsUpdate = true;
+
+        // Camera mouse tracking
+        camera.position.x += (mouseX * 1.5 - camera.position.x) * 0.05;
+        camera.position.y += (mouseY * 1.5 - camera.position.y) * 0.05;
         camera.lookAt(scene.position);
 
         renderer.render(scene, camera);
@@ -280,23 +274,22 @@ function initFormValidation() {
     const form = document.getElementById('registration-form');
     if (!form) return;
 
-    const fields = ['name', 'student-id', 'email', 'college', 'event-select'];
+    const fields = ['name', 'student-id', 'email', 'event-select'];
 
     function validateName(name) {
         return name.length >= 3;
     }
 
     function validateStudentId(id) {
-        return /^[0-9]{6,12}$/.test(id);
+        return /^[a-zA-Z]{2}[0-9]{2}[a-zA-Z]{1}[0-9]{4}$/.test(id);
     }
 
     function validateEmail(email) {
-        return /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email);
+        const emailLower = email.toLowerCase().trim();
+        return /^[^\s@]+@iiitdm\.ac\.in$/.test(emailLower);
     }
 
-    function validateCollege(college) {
-        return college.trim().length > 0;
-    }
+
 
     function validateEvent(event) {
         return event !== '';
@@ -338,16 +331,13 @@ function initFormValidation() {
                         break;
                     case 'student-id':
                         isValid = validateStudentId(input.value);
-                        if (!isValid) showError(field, 'Student ID must be 6-12 digits');
+                        if (!isValid) showError(field, 'Student ID must match format TTNNTNNNN (e.g. CS21B1000)');
                         break;
                     case 'email':
                         isValid = validateEmail(input.value);
-                        if (!isValid) showError(field, 'Please enter a valid email');
+                        if (!isValid) showError(field, 'Email must end strictly with @iiitdm.ac.in');
                         break;
-                    case 'college':
-                        isValid = validateCollege(input.value);
-                        if (!isValid) showError(field, 'College name is required');
-                        break;
+
                     case 'event-select':
                         isValid = validateEvent(input.value);
                         if (!isValid) showError(field, 'Please select an event');
@@ -365,7 +355,6 @@ function initFormValidation() {
             name: document.getElementById('name').value,
             studentId: document.getElementById('student-id').value,
             email: document.getElementById('email').value,
-            college: document.getElementById('college').value,
             event: document.getElementById('event-select').value,
             timestamp: new Date().toISOString()
         };
@@ -378,19 +367,16 @@ function initFormValidation() {
         }
 
         if (!validateStudentId(formData.studentId)) {
-            showError('student-id', 'Student ID must be 6-12 digits');
+            showError('student-id', 'Student ID must match format TTNNTNNNN (e.g. CS21B1000)');
             isValid = false;
         }
 
         if (!validateEmail(formData.email)) {
-            showError('email', 'Please enter a valid email');
+            showError('email', 'Email must end strictly with @iiitdm.ac.in');
             isValid = false;
         }
 
-        if (!validateCollege(formData.college)) {
-            showError('college', 'College name is required');
-            isValid = false;
-        }
+
 
         if (!validateEvent(formData.event)) {
             showError('event-select', 'Please select an event');
@@ -405,7 +391,13 @@ function initFormValidation() {
             return;
         }
 
-        console.log('Registration Data:', JSON.stringify(formData, null, 2));
+        console.log('=== REGISTRATION FORM SUBMISSION ===');
+        console.log('Name:', formData.name);
+        console.log('Student ID:', formData.studentId);
+        console.log('Email:', formData.email);
+        console.log('Event:', formData.event);
+        console.log('Timestamp:', formData.timestamp);
+        console.log('====================================');
 
         form.style.display = 'none';
         const successMessage = document.getElementById('success-message');
@@ -438,12 +430,12 @@ function initNavigation() {
 
     window.addEventListener('scroll', () => {
         const navbar = document.getElementById('navbar');
-        if (window.scrollY > 100) {
-            navbar.style.background = 'rgba(13, 2, 33, 0.9)';
-            navbar.style.backdropFilter = 'blur(10px)';
+        if (window.scrollY > 50) {
+            navbar.style.background = 'rgba(10, 6, 20, 0.95)';
+            navbar.style.borderBottom = 'var(--border-width) solid var(--cyber-cyan)';
         } else {
-            navbar.style.background = 'transparent';
-            navbar.style.backdropFilter = 'none';
+            navbar.style.background = 'var(--bg-primary)';
+            navbar.style.borderBottom = 'var(--border-width) solid var(--border-color)';
         }
     });
 
