@@ -1,0 +1,15 @@
+{
+  "hosting": {
+    "public": ".",
+    "ignore": [
+      "firebase.json",
+      ".firebaserc",
+      "README.md",
+      "task.md",
+      "walkthrough.md",
+      "implementation_plan.md",
+      "**/.*",
+      "**/node_modules/**"
+    ]
+  }
+}
