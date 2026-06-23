@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Join the quantum revolution at Quantum Flux 2027 - where physics meets code. Register now for the biggest tech fest of the year.">
+    <title>Quantum Flux 2027 | Tech Fest</title>
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><text y='.9em' font-size='90'>🎆</text></svg>">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Exo+2:wght@400;600;700&family=JetBrains+Mono:wght@400;700&family=Space+Grotesk:wght@300;400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+    <script src="script.js" defer></script>
+</head>
+<body>
+    <!-- Navigation -->
+    <nav class="navbar glass-effect" id="navbar">
+        <div class="nav-container">
+            <div class="nav-logo">QF'27</div>
+            <div class="nav-links" id="nav-links">
+                <a href="#hero" class="nav-link">Home</a>
+                <a href="#schedule" class="nav-link">Schedule</a>
+                <a href="#register" class="nav-link">Register</a>
+            </div>
+            <button class="hamburger" id="hamburger" aria-label="Toggle navigation">
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+                <span class="hamburger-line"></span>
+            </button>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <section id="hero">
+        <canvas id="particle-canvas"></canvas>
+        <div class="hero-content">
+            <h1 class="hero-title">QUANTUM FLUX 2027</h1>
+            <p class="hero-subtitle">WHERE PHYSICS MEETS CODE</p>
+            <button class="cta-btn" onclick="document.getElementById('register').scrollIntoView({behavior: 'smooth'})">REGISTER NOW</button>
+            <div id="threejs-container"></div>
+        </div>
+    </section>
+
+    <!-- Countdown Section -->
+    <section id="countdown-section">
+        <h2 class="section-title">QUANTUM EVENT HORIZON</h2>
+        <div class="countdown-container">
+            <div class="countdown-pod">
+                <div class="pod-number" id="days">00</div>
+                <div class="pod-label">DAYS</div>
+            </div>
+            <div class="countdown-pod">
+                <div class="pod-number" id="hours">00</div>
+                <div class="pod-label">HOURS</div>
+            </div>
+            <div class="countdown-pod">
+                <div class="pod-number" id="minutes">00</div>
+                <div class="pod-label">MINUTES</div>
+            </div>
+            <div class="countdown-pod">
+                <div class="pod-number" id="seconds">00</div>
+                <div class="pod-label">SECONDS</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Event Schedule Section -->
+    <section id="schedule">
+        <div class="schedule-container">
+            <h2 class="section-title">EVENT TIMELINE</h2>
+            <div class="timeline">
+                <div class="timeline-line"></div>
+                <div class="event-card" data-aos>
+                    <div class="event-hex"></div>
+                    <div class="event-time">08:00 AM</div>
+                    <div class="event-title">REGISTRATION OPENS</div>
+                    <div class="event-location">Main Lobby</div>
+                </div>
+                <div class="event-card" data-aos>
+                    <div class="event-hex"></div>
+                    <div class="event-time">10:00 AM</div>
+                    <div class="event-title">QUANTUM COMPUTING WORKSHOP</div>
+                    <div class="event-location">Lab A</div>
+                </div>
+                <div class="event-card" data-aos>
+                    <div class="event-hex"></div>
+                    <div class="event-time">12:00 PM</div>
+                    <div class="event-title">TECH KEYNOTE</div>
+                    <div class="event-location">Auditorium</div>
+                </div>
+                <div class="event-card" data-aos>
+                    <div class="event-hex"></div>
+                    <div class="event-time">02:00 PM</div>
+                    <div class="event-title">HACKATHON KICKOFF</div>
+                    <div class="event-location">Dev Zone</div>
+                </div>
+                <div class="event-card" data-aos>
+                    <div class="event-hex"></div>
+                    <div class="event-time">04:00 PM</div>
+                    <div class="event-title">ROBOTICS ARENA</div>
+                    <div class="event-location">Ground Floor</div>
+                </div>
+                <div class="event-card" data-aos>
+                    <div class="event-hex"></div>
+                    <div class="event-time">06:00 PM</div>
+                    <div class="event-title">CLOSING CEREMONY</div>
+                    <div class="event-location">Main Stage</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Registration Section -->
+    <section id="register">
+        <h2 class="section-title">JOIN THE QUANTUM REALM</h2>
+        <p class="section-subtitle">Secure your spot in the future</p>
+        <form id="registration-form" class="form-container">
+            <div class="form-group">
+                <label for="name">Full Name</label>
+                <input type="text" id="name" required minlength="3">
+                <span class="error-message" id="name-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="student-id">Student ID</label>
+                <input type="text" id="student-id" required pattern="[0-9]{6,12}">
+                <span class="error-message" id="student-id-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="email">Email Address</label>
+                <input type="email" id="email" required>
+                <span class="error-message" id="email-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="college">College Name</label>
+                <input type="text" id="college" required>
+                <span class="error-message" id="college-error"></span>
+            </div>
+            <div class="form-group">
+                <label for="event-select">Select Event</label>
+                <select id="event-select" required>
+                    <option value="">Choose an event</option>
+                    <option value="quantum-workshop">Quantum Computing Workshop</option>
+                    <option value="hackathon">Hackathon</option>
+                    <option value="robotics">Robotics Arena</option>
+                    <option value="keynote">Tech Keynote</option>
+                    <option value="all">All Events</option>
+                </select>
+                <span class="error-message" id="event-error"></span>
+            </div>
+            <button type="submit" class="submit-btn">INITIATE REGISTRATION</button>
+        </form>
+        <div id="success-message" class="success-message" style="display: none;">
+            <div class="success-icon">&#10003;</div>
+            <p>Registration Successful!</p>
+            <p class="success-sub">Welcome to Quantum Flux 2027</p>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="footer">
+        <div class="footer-logo">QUANTUM FLUX 2027</div>
+        <p class="footer-tagline">Powered by Innovation</p>
+        <div class="social-links">
+            <a href="#" class="social-link" aria-label="GitHub">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"></path></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Twitter">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M23 3a10.9 10.9 0 0 1-3.14 1.53 4.48 4.48 0 0 0-7.86 3v1A10.66 10.66 0 0 1 3 4s-4 9 5 13a11.64 11.64 0 0 1-7 2c9 5 20 0 20-11.5a4.5 4.5 0 0 0-.08-.83A7.72 7.72 0 0 0 23 3z"></path></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="Instagram">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><rect x="2" y="2" width="20" height="20" rx="5" ry="5"></rect><path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path><line x1="17.5" y1="6.5" x2="17.51" y2="6.5"></line></svg>
+            </a>
+            <a href="#" class="social-link" aria-label="LinkedIn">
+                <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path><rect x="2" y="9" width="4" height="12"></rect><circle cx="4" cy="4" r="2"></circle></svg>
+            </a>
+        </div>
+        <p class="footer-copyright">&copy; 2027 Quantum Flux. All rights reserved.</p>
+    </footer>
+</body>
+</html>
